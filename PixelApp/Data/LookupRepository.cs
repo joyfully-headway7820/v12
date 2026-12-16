@@ -11,6 +11,9 @@ public sealed class LookupRepository
     public IReadOnlyList<NamedItem> GetExporters() =>
         ReadNamedItems("SELECT id, name FROM Exporters ORDER BY name");
 
+    public IReadOnlyList<NamedItem> GetGivePoints() =>
+        ReadNamedItems("SELECT id, address FROM Order_give_points ORDER BY address");
+
     public static IReadOnlyList<string> Categories { get; } =
     [
         "Клавиатуры",
@@ -20,6 +23,16 @@ public sealed class LookupRepository
         "Коврики",
         "USB-концентраторы"
     ];
+
+    public static IReadOnlyList<string> OrderStatuses { get; } =
+    [
+        "Новый",
+        "В обработке",
+        "Готов к выдаче",
+        "Выдан",
+        "Отменен"
+    ];
+
 
     private static IReadOnlyList<NamedItem> ReadNamedItems(string sql)
     {

@@ -17,6 +17,7 @@ partial class ProductsForm
     private Label lblDiscount = null!;
     private ComboBox cmbDiscount = null!;
     private Button btnAdd = null!;
+    private Button btnOrders = null!;
     private Button btnDeleteSelected = null!;
     private FlowLayoutPanel productsPanel = null!;
 
@@ -43,6 +44,7 @@ partial class ProductsForm
         lblDiscount = new Label();
         cmbDiscount = new ComboBox();
         btnAdd = new Button();
+        btnOrders = new Button();
         btnDeleteSelected = new Button();
         productsPanel = new FlowLayoutPanel();
         ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
@@ -55,6 +57,7 @@ partial class ProductsForm
         headerPanel.Padding = new Padding(12);
         headerPanel.Controls.Add(picLogo);
         headerPanel.Controls.Add(lblTitle);
+        headerPanel.Controls.Add(btnOrders);
         headerPanel.Controls.Add(lblUser);
         headerPanel.Controls.Add(btnLogout);
 
@@ -69,6 +72,12 @@ partial class ProductsForm
         lblTitle.Font = new Font("Arial", 14f, FontStyle.Bold);
         lblTitle.Location = new Point(150, 24);
         lblTitle.Text = "Каталог товаров";
+
+        btnOrders.Location = new Point(360, 18);
+        btnOrders.Size = new Size(110, 36);
+        btnOrders.Text = "Заказы";
+        btnOrders.Visible = false;
+        btnOrders.Click += btnOrders_Click;
 
         lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         lblUser.AutoSize = true;

@@ -31,6 +31,8 @@ public sealed partial class ProductsForm : Form
         lblUser.Left = btnLogout.Left - lblUser.PreferredWidth - 16;
         lblUser.Top = 28;
         btnLogout.Top = 18;
+        if (btnOrders.Visible)
+            btnOrders.Left = Math.Max(320, lblUser.Left - btnOrders.Width - 16);
     }
 
     private void ApplyTheme()
@@ -41,7 +43,7 @@ public sealed partial class ProductsForm : Form
         productsPanel.BackColor = AppTheme.Background;
         filterPanel.BackColor = AppTheme.Background;
 
-        foreach (var button in new[] { btnLogout, btnAdd, btnDeleteSelected })
+        foreach (var button in new[] { btnLogout, btnAdd, btnOrders, btnDeleteSelected })
         {
             button.BackColor = AppTheme.Accent;
             button.ForeColor = Color.White;
@@ -69,6 +71,7 @@ public sealed partial class ProductsForm : Form
         var isAdmin = user?.IsAdmin == true;
 
         filterPanel.Visible = canFilter;
+        btnOrders.Visible = canFilter;
         btnAdd.Visible = isAdmin;
         btnDeleteSelected.Visible = false;
 
@@ -267,6 +270,14 @@ public sealed partial class ProductsForm : Form
     }
 
     private void btnAdd_Click(object? sender, EventArgs e) => OpenEdit(null);
+
+    private void btnOrders_Click(object? sender, EventArgs e)
+    {
+        using var ordersForm = new OrdersForm();
+        Hide();
+        ordersForm.ShowDialog(this);
+        Show();
+    }
 
     private void btnLogout_Click(object? sender, EventArgs e) => Close();
 }
